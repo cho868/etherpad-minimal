@@ -1,0 +1,41 @@
+[Unit]
+Description=Etherpad (minimal, dirtyDB) behind nginx at /etherpad
+Documentation=https://github.com/cho868/etherpad-minimal
+After=network.target
+
+[Service]
+Type=simple
+# 専用ユーザーで実行(root 常用しない)。setup.sh が実値に書き換える。
+User=etherpad
+Group=etherpad
+WorkingDirectory=/var/common/etherpad
+Environment=NODE_ENV=production
+
+# 127.0.0.1:9001 で待受(settings.json)。--max-old-space-size=192 で V8 ヒープを制限。
+# node の絶対パスは環境依存のため setup.sh が `command -v node` で書き換える。
+ExecStart=/usr/bin/node --max-old-space-size=192 src/node/server.js
+
+Restart=on-failure
+RestartSec=5
+
+# ---- OOM 安全装置(最重要) -----------------------------------------------
+# Etherpad を専用 cgroup のメモリ上限に閉じ込める。上限超過時に OOM kill される
+# のはこの cgroup 内(= Etherpad)だけで、nginx / php-fpm / 既存ポータルを巻き込まない。
+# 2GB・既存サイト同居の前提。実測 RSS ~160MB に対し余裕を持たせた上限。
+MemoryHigh=256M
+MemoryMax=320M
+
+# ---- 最小権限ハードニング -------------------------------------------------
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/common/etherpad
+ProtectControlGroups=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

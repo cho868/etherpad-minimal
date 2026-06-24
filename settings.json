@@ -1,7 +1,14 @@
 {
   "title": "Etherpad (minimal)",
-  "ip": "0.0.0.0",
+
+  "//ip": "外部公開はせず 127.0.0.1 のみ。公開は nginx リバースプロキシ経由(/etherpad)。",
+  "ip": "127.0.0.1",
   "port": 9001,
+
+  "//trustProxy": "nginx(443/HTTPS)の背後で動かすため有効化。X-Forwarded-* を信頼し secure cookie を正しく扱う。",
+  "trustProxy": true,
+  "cookie": { "sameSite": "Lax" },
+
   "showSettingsInAdminPage": false,
 
   "dbType": "dirty",

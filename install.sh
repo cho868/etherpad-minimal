@@ -27,4 +27,4 @@ echo "[4/5] 起動時の更新チェックを無効化(egress ポリシーで 40
 # src/ は .gitignore 対象 = 取得し直すたびに本パッチを当て直す(冪等)。
 sed -i 's#^\( *\)UpdateCheck\.check();#\1// UpdateCheck.check(); // disabled: egress policy blocks static.etherpad.org#' src/node/server.js
 
-echo "[5/5] 完了。'./start.sh' で起動できます (http://0.0.0.0:9001/)。"
+echo "[5/5] 完了。'./start.sh' で起動できます (http://127.0.0.1:9001/)。"

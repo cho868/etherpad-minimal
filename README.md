@@ -5,14 +5,27 @@ DB は純 JavaScript の **dirtyDB**(ネイティブ依存なし)を使うこと
 
 - メモリ: 約 150〜165MB(本番モード + V8 ヒープ上限 192MB)
 - DB: `var/dirty.db`(全データをメモリ保持。デモ・少人数向け)
-- ポート: 9001
+- 待受: `127.0.0.1:9001`(外部公開はせず、nginx リバースプロキシ経由を想定)
 
-## セットアップ
+## セットアップ(ローカル / 単体起動)
 
 ```bash
 ./install.sh      # 依存導入 + ディレクトリ構成を自動セットアップ
-./start.sh        # 起動(http://0.0.0.0:9001/)
+./start.sh        # 起動(http://127.0.0.1:9001/)
 ```
+
+## VPS に既存サイト相乗りでデプロイする場合
+
+既存の nginx + ドメインに **サブパス `/etherpad`** で相乗りさせる手順・設定一式は
+[`deploy/`](deploy/) にあります。
+
+- [`deploy/DEPLOY.md`](deploy/DEPLOY.md) — 手順書(専用ユーザー + systemd + nginx 連携 + ロールバック)
+- [`deploy/setup.sh`](deploy/setup.sh) — 専用ユーザー作成・依存導入・systemd 常駐(nginx には触れない)
+- [`deploy/etherpad.service`](deploy/etherpad.service) — systemd ユニット(メモリ上限つき)
+- [`deploy/nginx-etherpad.location.conf`](deploy/nginx-etherpad.location.conf) — 既存 `server{}` に貼る location 雛形
+
+`/etherpad` サブパス配下での動作(静的アセット・WebSocket・REST API)は nginx で検証済み。
+Etherpad 側の追加設定は不要(base URL と socket.io path はブラウザ URL から導出される)。
 
 `install.sh` は以下を行います。
 
