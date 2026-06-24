@@ -1,0 +1,8 @@
+# 依存・実行時生成物は管理対象外
+/src
+/node_modules
+/var
+APIKEY.txt
+SESSIONKEY.txt
+credentials.json
+*.log

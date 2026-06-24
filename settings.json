@@ -1,0 +1,26 @@
+{
+  "title": "Etherpad (minimal)",
+  "ip": "0.0.0.0",
+  "port": 9001,
+  "showSettingsInAdminPage": false,
+
+  "dbType": "dirty",
+  "dbSettings": { "filename": "var/dirty.db" },
+
+  "minify": true,
+  "maxAge": 21600,
+
+  "requireSession": false,
+  "editOnly": false,
+  "loglevel": "INFO",
+
+  "defaultPadText": "ようこそ！ これは最小構成で立てた Etherpad です。\nこの行を編集すると、複数ブラウザ間でリアルタイムに同期されます。\n",
+
+  "padOptions": {
+    "noColors": false,
+    "showControls": true,
+    "showChat": true,
+    "showLineNumbers": true,
+    "useMonospaceFont": false
+  }
+}
